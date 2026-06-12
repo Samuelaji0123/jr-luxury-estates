@@ -5,63 +5,367 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J&R Luxury Estates</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 <style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
 body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#0b0b0b;
-    color:white;
+font-family:'Inter',sans-serif;
+background:#0b0b0b;
+color:#fff;
+line-height:1.7;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+nav{
+position:fixed;
+width:100%;
+top:0;
+left:0;
+z-index:1000;
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(10px);
+}
+
+.nav-container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 0;
+}
+
+.logo{
+font-family:'Cormorant Garamond',serif;
+font-size:2rem;
+color:#d4af37;
+font-weight:bold;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
 }
 
 .hero{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
-    url('https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1600&auto=format&fit=crop');
-    background-size:cover;
-    background-position:center;
+height:100vh;
+display:flex;
+align-items:center;
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1800&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
 }
 
-.hero-content h1{
-    font-size:4rem;
-    color:#d4af37;
+.hero-content{
+max-width:750px;
 }
 
-.hero-content p{
-    font-size:1.2rem;
-    max-width:700px;
-    margin:auto;
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:5rem;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.gold{
+color:#d4af37;
+}
+
+.hero p{
+font-size:1.2rem;
+margin-bottom:30px;
 }
 
 .btn{
-    display:inline-block;
-    margin-top:20px;
-    padding:14px 28px;
-    background:#d4af37;
-    color:black;
-    text-decoration:none;
-    border-radius:5px;
-    font-weight:bold;
+display:inline-block;
+padding:15px 35px;
+background:#d4af37;
+color:#000;
+text-decoration:none;
+font-weight:600;
+border-radius:5px;
+margin-right:10px;
 }
+
+.section{
+padding:100px 0;
+}
+
+.section-title{
+text-align:center;
+font-family:'Cormorant Garamond',serif;
+font-size:3rem;
+margin-bottom:50px;
+}
+
+.properties{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+.card{
+background:#161616;
+border-radius:12px;
+overflow:hidden;
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.card-content{
+padding:25px;
+}
+
+.card h3{
+margin-bottom:10px;
+color:#d4af37;
+}
+
+.locations{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.location-box{
+background:#161616;
+padding:30px;
+border-radius:10px;
+text-align:center;
+}
+
+.ai-box{
+background:#161616;
+padding:50px;
+border-radius:15px;
+text-align:center;
+}
+
+.contact{
+background:#111;
+}
+
+form{
+max-width:700px;
+margin:auto;
+}
+
+input,textarea{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:none;
+border-radius:5px;
+}
+
+footer{
+padding:40px;
+text-align:center;
+border-top:1px solid #222;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:3rem;
+}
+
+nav ul{
+display:none;
+}
+
+}
+
 </style>
 </head>
-
 <body>
 
+<nav>
+<div class="container nav-container">
+<div class="logo">J&R Luxury Estates</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#properties">Properties</a></li>
+<li><a href="#locations">Locations</a></li>
+<li><a href="#ai">AI Concierge</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+</nav>
+
 <section class="hero">
-<div class="hero-content">
-<h1>J&R Luxury Estates</h1>
+<div class="container hero-content">
+
+<h1>
+Discover
+<span class="gold">Exceptional Luxury</span>
+Properties
+</h1>
+
 <p>
-Discover exceptional luxury properties, premium investments,
-and personalized real estate services.
+Exclusive residences, luxury investments,
+and world-class real estate experiences.
 </p>
 
-<a class="btn" href="#">Explore Properties</a>
+<a href="#properties" class="btn">Explore Properties</a>
+<a href="#contact" class="btn">Book Consultation</a>
+
 </div>
 </section>
+
+<section class="section" id="properties">
+<div class="container">
+
+<h2 class="section-title">Featured Properties</h2>
+
+<div class="properties">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1200">
+<div class="card-content">
+<h3>Luxury Waterfront Villa</h3>
+<p>$4,500,000 • 6 Beds • 7 Baths</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200">
+<div class="card-content">
+<h3>Modern Smart Mansion</h3>
+<p>$7,200,000 • 8 Beds • 9 Baths</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200">
+<div class="card-content">
+<h3>Skyline Penthouse</h3>
+<p>$3,800,000 • 4 Beds • 5 Baths</p>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="section" id="locations">
+
+<div class="container">
+
+<h2 class="section-title">Prime Locations</h2>
+
+<div class="locations">
+
+<div class="location-box">
+<h3>Banana Island</h3>
+<p>Lagos</p>
+</div>
+
+<div class="location-box">
+<h3>Ikoyi</h3>
+<p>Lagos</p>
+</div>
+
+<div class="location-box">
+<h3>Victoria Island</h3>
+<p>Lagos</p>
+</div>
+
+<div class="location-box">
+<h3>Dubai Marina</h3>
+<p>Dubai</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="ai">
+
+<div class="container">
+
+<h2 class="section-title">AI Luxury Concierge</h2>
+
+<div class="ai-box">
+
+<h3>Your Personal Property Advisor</h3>
+
+<p>
+Get intelligent property recommendations,
+investment insights,
+market analysis,
+and luxury property matching powered by AI.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section contact" id="contact">
+
+<div class="container">
+
+<h2 class="section-title">Private Consultation</h2>
+
+<form>
+
+<input type="text" placeholder="Full Name">
+
+<input type="email" placeholder="Email Address">
+
+<input type="tel" placeholder="Phone Number">
+
+<textarea rows="5" placeholder="Tell us about your dream property"></textarea>
+
+<button class="btn">Submit Inquiry</button>
+
+</form>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>J&R Luxury Estates</h3>
+
+<p>
+Exceptional Homes. Exceptional Living.
+</p>
+
+<p>
+© 2026 J&R Luxury Estates. All Rights Reserved.
+</p>
+
+</footer>
 
 </body>
 </html>
